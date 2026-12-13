@@ -68,3 +68,25 @@ java RmiClient
 ### 📸 Output
 
 ![Lab 1 Output](lab1/Ouput%201.png)
+
+---
+
+### 💬 Discussion
+
+Java RMI enables distributed objects to communicate seamlessly across separate JVMs using a **stub–skeleton** architecture. In this lab, `LocateRegistry.createRegistry(1099)` starts an embedded RMI registry on port `1099`, eliminating the need to run `rmiregistry` separately. The server binds the remote `CalculatorService` object, and the client retrieves a remote reference (stub) via `Naming.lookup(...)`. When the client invokes methods like `add(a, b)` or `divide(a, b)`, RMI transparently handles parameter marshaling, network transport over TCP/IP, and unmarshaling of return values or `RemoteException`s (such as division by zero).
+
+---
+
+### 📚 What I Learned
+
+- **Remote Interfaces:** How to define a remote contract by extending `java.rmi.Remote` and declaring `RemoteException` on all remote methods.
+- **Exporting Remote Objects:** Extending `UnicastRemoteObject` to make server objects reachable over the network.
+- **RMI Registry & Naming:** Creating an RMI registry on port `1099` and binding/looking up services with `Naming.rebind()` and `Naming.lookup()`.
+- **Distributed Error Handling:** Propagating server-side errors (e.g., dividing by zero) back to the client cleanly using `RemoteException`.
+- **Port & Compilation Management:** Ensuring Java filenames match `public` class/interface names exactly and resolving port `1099` conflicts when restarting the server.
+
+---
+
+### ✅ Conclusion
+
+The Java RMI Calculator application was successfully implemented, compiled, and executed. The client communicated with the remote server over `localhost:1099` and accurately performed addition, subtraction, multiplication, and division, demonstrating the core principles of distributed object computing in Java.
